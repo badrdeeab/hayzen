@@ -754,6 +754,41 @@ const BUILTIN_UNIVERSITIES: Record<string, UniversityProfile> = Object.assign(
       // serves PeopleSoft Fluid pages (*_FL.GBL) and returns "not authorized" on the Classic
       // SA_LEARNER_SERVICES.* components that `peoplesoft_cs` parses.
     },
+    ucalgary: {
+      id: "ucalgary",
+      name: "University of Calgary",
+      shortName: "UCalgary",
+      domain: "ucalgary.ca",
+      brightspaceOrigin: "https://d2l.ucalgary.ca",
+      portalName: "My UCalgary",
+      portalUrl: "https://my.ucalgary.ca/",
+      gpaMaximum: 4,
+      courseExample: "CPSC 217",
+      semesters: ["Winter", "Spring", "Summer", "Fall"],
+      ssoIdpHost: "login.microsoftonline.com",
+      // Undergraduate calendar F.1.1 defines grade points but no universal percentage cutoffs.
+      letterGrades: [],
+      gradePoints: {
+        "A+": 4,
+        A: 4,
+        "A-": 3.7,
+        "B+": 3.3,
+        B: 3,
+        "B-": 2.7,
+        "C+": 2.3,
+        C: 2,
+        "C-": 1.7,
+        "D+": 1.3,
+        D: 1,
+        F: 0,
+      },
+      creditGrades: ["CG", "CR"],
+      lms: {
+        driver: "brightspace_d2l",
+        origin: "https://d2l.ucalgary.ca",
+      },
+      // My UCalgary's PeopleSoft Student Centre components have not been verified.
+    },
     guelph: {
       id: "guelph",
       name: "University of Guelph",

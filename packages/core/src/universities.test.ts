@@ -6,6 +6,7 @@ import { findCourseByCode, selectCurrentTermCourses } from "./courses.js";
 import { parsePeopleSoftCourseHistory } from "./peoplesoft.js";
 import {
   getUniversity,
+  isBrightspaceHomeUrl,
   isSessionLmsHomeUrl,
   listUniversitySummaries,
   lmsHomeUrl,
@@ -340,4 +341,27 @@ it("offers Seneca Polytechnic through Blackboard Ultra and Fluid PeopleSoft Stud
     projectedTotalCredits: 9,
     unmappedGrades: ["DNC", "SAT"],
   });
+});
+
+it("offers UCalgary for D2L only and uses undergraduate grade points", () => {
+  const school = listUniversitySummaries().find((u) => u.id === "ucalgary");
+  expect(school).toMatchObject({
+    name: "University of Calgary",
+    drivers: ["brightspace_d2l"],
+    capabilities: {
+      lms: true,
+      timetable: false,
+      exams: false,
+      officialGrades: false,
+      degreeAudit: false,
+      singleSso: false,
+    },
+  });
+  const uni = getUniversity("ucalgary");
+  expect(lmsHomeUrl(uni)).toBe("https://d2l.ucalgary.ca/d2l/home");
+  expect(isBrightspaceHomeUrl("https://d2l.ucalgary.ca/d2l/home/123", uni.id)).toBe(true);
+  expect(isBrightspaceHomeUrl("https://d2l.ucalgary.ca/d2l/login", uni.id)).toBe(false);
+  expect(universityLetterGrade(85, uni.id)).toBeNull();
+  const grades = ["A+", "B-", "D+", "CG", "CR"].map(taken);
+  expect(computeCgpaSummary(grades, uni.id).cumulativeGpa).toBeCloseTo(8 / 3, 2);
 });
